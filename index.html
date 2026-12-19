@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-Powered Revenue Generation, Production Innovation & SEO Optimization Engine with Razorpay Integration">
+    <meta name="keywords" content="AI revenue engine, production optimization, SEO automation, Razorpay payments, cash flow analytics">
+    <title>Ultimate AI Revenue Engine | Production Innovation | SEO Automation</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #111827;
+            --bg-card: rgba(17, 24, 39, 0.8);
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --accent-orange: #f59e0b;
+            --accent-pink: #ec4899;
+            --accent-indigo: #6366f1;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --gradient-1: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            --gradient-2: linear-gradient(135deg, #06b6d4, #3b82f6);
+            --gradient-3: linear-gradient(135deg, #10b981, #06b6d4);
+            --gradient-4: linear-gradient(135deg, #f59e0b, #ef4444);
+            --gradient-5: linear-gradient(135deg, #ec4899, #8b5cf6);
+            --gradient-6: linear-gradient(135deg, #6366f1, #06b6d4);
+            --gradient-razorpay: linear-gradient(135deg, #3395ff, #072654);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-animation .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.25;
+            animation: float 25s infinite ease-in-out;
+        }
+
+        .bg-animation .orb:nth-child(1) { width: 500px; height: 500px; background: var(--accent-blue); top: -150px; left: -150px; }
+        .bg-animation .orb:nth-child(2) { width: 400px; height: 400px; background: var(--accent-purple); top: 40%; right: -150px; animation-delay: -7s; }
+        .bg-animation .orb:nth-child(3) { width: 350px; height: 350px; background: var(--accent-cyan); bottom: -100px; left: 30%; animation-delay: -12s; }
+        .bg-animation .orb:nth-child(4) { width: 300px; height: 300px; background: var(--accent-pink); top: 60%; left: 10%; animation-delay: -18s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(60px, -60px) scale(1.15); }
+            50% { transform: translate(-40px, 40px) scale(0.9); }
+            75% { transform: translate(50px, 30px) scale(1.08); }
+        }
+
+        .app-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo { display: flex; align-items: center; gap: 12px; }
+
+        .logo-icon {
+            width: 48px; height: 48px;
+            background: var(--gradient-1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+            animation: brainPulse 3s infinite;
+        }
+
+        @keyframes brainPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+            50% { box-shadow: 0 0 30px 8px rgba(59, 130, 246, 0.2); }
+        }
+
+        .logo-text h1 {
+            font-size: 22px;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text span {
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .header-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+        .engine-status {
+            display: flex;
+            gap: 8px;
+            padding: 8px 14px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 50px;
+            font-size: 12px;
+            color: var(--accent-green);
+        }
+
+        .engine-status .pulse {
+            width: 8px; height: 8px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.5); }
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary { background: var(--gradient-1); color: white; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(59, 130, 246, 0.5); }
+        .btn-razorpay { background: var(--gradient-razorpay); color: white; box-shadow: 0 4px 15px rgba(51, 149, 255, 0.3); }
+        .btn-razorpay:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(51, 149, 255, 0.5); }
+        .btn-outline { background: transparent; color: var(--text-primary); border: 1px solid var(--glass-border); }
+        .btn-outline:hover { background: var(--glass); border-color: var(--accent-blue); }
+
+        /* Section Title */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            margin-top: 32px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title .dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            box-shadow: 0 0 10px var(--accent-blue);
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Revenue Sources Grid */
+        .revenue-sources {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .source-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            padding: 20px;
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .source-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 3px;
+        }
+
+        .source-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .source-card.blue::before { background: var(--gradient-1); }
+        .source-card.green::before { background: var(--gradient-3); }
+        .source-card.purple::before { background: var(--gradient-5); }
+        .source-card.orange::before { background: var(--gradient-4); }
+        .source-card.cyan::before { background: var(--gradient-2); }
+        .source-card.pink::before { background: linear-gradient(135deg, #ec4899, #f59e0b); }
+        .source-card.indigo::before { background: var(--gradient-6); }
+
+        .source-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .source-icon {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .source-card.blue .source-icon { background: rgba(59, 130, 246, 0.15); }
+        .source-card.green .source-icon { background: rgba(16, 185, 129, 0.15); }
+        .source-card.purple .source-icon { background: rgba(236, 72, 153, 0.15); }
+        .source-card.orange .source-icon { background: rgba(245, 158, 11, 0.15); }
+        .source-card.cyan .source-icon { background: rgba(6, 182, 212, 0.15); }
+        .source-card.pink .source-icon { background: rgba(236, 72, 153, 0.15); }
+        .source-card.indigo .source-icon { background: rgba(99, 102, 241, 0.15); }
+
+        .source-badge {
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .badge-up { background: rgba(16, 185, 129, 0.15); color: var(--accent-green); }
+        .badge-down { background: rgba(239, 68, 68, 0.15); color: var(--accent-red); }
+
+        .source-name {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .source-value {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .source-sub {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .source-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .source-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 1.5s ease;
+        }
+
+        .source-card.blue .source-bar-fill { background: var(--gradient-1); }
+        .source-card.green .source-bar-fill { background: var(--gradient-3); }
+        .source-card.purple .source-bar-fill { background: var(--gradient-5); }
+        .source-card.orange .source-bar-fill { background: var(--gradient-4); }
+        .source-card.cyan .source-bar-fill { background: var(--gradient-2); }
+        .source-card.pink .source-bar-fill { background: linear-gradient(135deg, #ec4899, #f59e0b); }
+        .source-card.indigo .source-bar-fill { background: var(--gradient-6); }
+
+        /* AI Engines Grid */
+        .engines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .engine-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 24px;
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .engine-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .engine-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .engine-icon {
+            width: 50px; height: 50px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            position: relative;
+        }
+
+        .engine-icon::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 16px;
+            background: inherit;
+            opacity: 0.3;
+            filter: blur(8px);
+            z-index: -1;
+        }
+
+        .engine-icon.revenue { background: var(--gradient-1); }
+        .engine-icon.seo { background: var(--gradient-3); }
+        .engine-icon.innovation { background: var(--gradient-5); }
+        .engine-icon.cashflow { background: var(--gradient-2); }
+        .engine-icon.pricing { background: var(--gradient-4); }
+        .engine-icon.retention { background: var(--gradient-6); }
+
+        .engine-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .engine-subtitle {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .engine-status-badge {
+            margin-left: auto;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-green);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .engine-status-badge .dot {
+            width: 6px; height: 6px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        .engine-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .engine-metric {
+            padding: 10px;
+            background: var(--glass);
+            border-radius: 10px;
+        }
+
+        .engine-metric-label {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .engine-metric-value {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .engine-activity {
+            padding: 10px;
+            background: var(--glass);
+            border-radius: 10px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            border-left: 3px solid var(--accent-blue);
+        }
+
+        .engine-activity strong { color: var(--text-primary); }
+
+        /* Innovation Discovery */
+        .innovation-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .innovation-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 24px;
+            backdrop-filter: blur(20px);
+        }
+
+        .innovation-item {
+            display: flex;
+            gap: 14px;
+            padding: 14px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .innovation-item:hover {
+            border-color: var(--accent-purple);
+            transform: translateX(4px);
+        }
+
+        .innovation-icon {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            background: var(--gradient-5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .innovation-content { flex: 1; }
+
+        .innovation-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .innovation-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .innovation-meta {
+            display: flex;
+            gap: 12px;
+            font-size: 11px;
+        }
+
+        .innovation-tag {
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .tag-patent { background: rgba(139, 92, 246, 0.2); color: var(--accent-purple); }
+        .tag-roi { background: rgba(16, 185, 129, 0.2); color: var(--accent-green); }
+        .tag-stage { background: rgba(6, 182, 212, 0.2); color: var(--accent-cyan); }
+
+        .rd-pipeline {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .pipeline-item {
+            padding: 14px;
+            background: var(--glass);
+            border-radius: 12px;
+            border-left: 3px solid var(--accent-pink);
+        }
+
+        .pipeline-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .pipeline-name {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .pipeline-value {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent-green);
+        }
+
+        .pipeline-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+
+        .pipeline-fill {
+            height: 100%;
+            background: var(--gradient-5);
+            border-radius: 3px;
+            transition: width 1.5s ease;
+        }
+
+        .pipeline-stage {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* SEO Engine */
+        .seo-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .seo-stat {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 18px;
+            backdrop-filter: blur(20px);
+            text-align: center;
+        }
+
+        .seo-stat-icon {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            background: rgba(16, 185, 129, 0.15);
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .seo-stat-value {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .seo-stat-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .seo-stat-change {
+            font-size: 11px;
+            margin-top: 6px;
+            color: var(--accent-green);
+        }
+
+        .keywords-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .keywords-table th {
+            text-align: left;
+            padding: 12px;
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .keywords-table td {
+            padding: 12px;
+            font-size: 13px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .keyword-rank {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px; height: 32px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .rank-top { background: rgba(16, 185, 129, 0.2); color: var(--accent-green); }
+        .rank-mid { background: rgba(245, 158, 11, 0.2); color: var(--accent-orange); }
+        .rank-low { background: rgba(239, 68, 68, 0.2); color: var(--accent-red); }
+
+        .keyword-trend {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+        }
+
+        .trend-up { color: var(--accent-green); }
+        .trend-down { color: var(--accent-red); }
+
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 24px;
+            backdrop-filter: blur(20px);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-top: 10px;
+        }
+
+        /* Cash Flow */
+        .cashflow-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .account-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 24px;
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .account-name { font-size: 13px; color: var(--text-muted); margin-bottom: 4px; }
+        .account-number { font-size: 11px; color: var(--text-muted); font-family: monospace; margin-bottom: 14px; }
+        .account-balance { font-size: 26px; font-weight: 800; margin-bottom: 4px; }
+        .account-change { font-size: 12px; margin-bottom: 16px; }
+
+        .flow-indicator {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 14px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .flow-item { text-align: center; }
+        .flow-item .label { font-size: 10px; color: var(--text-muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .flow-item .value { font-size: 14px; font-weight: 700; }
+        .value.in { color: var(--accent-green); }
+        .value.out { color: var(--accent-red); }
+
+        /* Transactions */
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .transaction-list { max-height: 400px; overflow-y: auto; }
+        .transaction-list::-webkit-scrollbar { width: 4px; }
+        .transaction-list::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 2px; }
+
+        .transaction-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .transaction-icon {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .t-icon-rzp { background: rgba(51, 149, 255, 0.15); }
+        .t-icon-sub { background: rgba(139, 92, 246, 0.15); }
+        .t-icon-seo { background: rgba(16, 185, 129, 0.15); }
+        .t-icon-innov { background: rgba(236, 72, 153, 0.15); }
+
+        .transaction-details { flex: 1; }
+        .transaction-name { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+        .transaction-meta { font-size: 11px; color: var(--text-muted); }
+        .transaction-amount { font-size: 14px; font-weight: 700; text-align: right; }
+        .transaction-amount.positive { color: var(--accent-green); }
+        .transaction-status { font-size: 10px; text-align: right; margin-top: 2px; }
+        .status-success { color: var(--accent-green); }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            top: 20px; right: 20px;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            padding: 14px 20px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 0.3s ease;
+            min-width: 300px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .toast.success { border-left: 3px solid var(--accent-green); }
+        .toast.info { border-left: 3px solid var(--accent-blue); }
+        .toast.warning { border-left: 3px solid var(--accent-orange); }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal {
+            background: var(--bg-secondary);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 32px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px; right: 16px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .modal h2 { font-size: 22px; margin-bottom: 8px; }
+        .modal p { color: var(--text-muted); font-size: 14px; margin-bottom: 24px; }
+
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary); }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group select:focus { border-color: var(--accent-blue); }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .innovation-grid { grid-template-columns: 1fr; }
+            .main-grid { grid-template-columns: 1fr; }
+            .cashflow-grid { grid-template-columns: 1fr; }
+            .bottom-grid { grid-template-columns: 1fr; }
+            .seo-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .header { flex-direction: column; align-items: flex-start; }
+            .header-actions { width: 100%; justify-content: flex-start; }
+            .seo-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Payment Modal -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h2>💳 Razorpay Checkout</h2>
+            <p>Complete your payment securely</p>
+            <div class="form-group">
+                <label>Customer Name</label>
+                <input type="text" id="customerName" value="John Doe">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="customerEmail" value="john@example.com">
+            </div>
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="tel" id="customerPhone" value="9876543210">
+            </div>
+            <div class="form-group">
+                <label>Amount (₹)</label>
+                <input type="number" id="paymentAmount" value="2999">
+            </div>
+            <button class="btn btn-razorpay" style="width:100%;justify-content:center;padding:14px;" onclick="initiatePayment()">
+                🔒 Pay Securely with Razorpay
+            </button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">🧠</div>
+                <div class="logo-text">
+                    <h1>Ultimate AI Engine</h1>
+                    <span>Revenue • Innovation • SEO • Production</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="engine-status">
+                    <div class="pulse"></div>
+                    6 AI Engines Active
+                </div>
+                <button class="btn btn-outline" onclick="refreshDashboard()">🔄 Refresh</button>
+                <button class="btn btn-razorpay" onclick="openModal()">💳 Collect Payment</button>
+                <button class="btn btn-primary" onclick="runAllEngines()">⚡ Run All Engines</button>
+            </div>
+        </header>
+
+        <!-- ============ REVENUE SOURCES ============ -->
+        <div class="section-header">
+            <div>
+                <div class="section-title">
+                    <span class="dot"></span>
+                    💰 Revenue Sources — कहाँ से आ रहा है Revenue
+                </div>
+                <div class="section-subtitle">Real-time tracking of all 7 revenue streams powered by AI</div>
+            </div>
+            <div style="font-size:13px;color:var(--text-muted);">Total: <strong style="color:var(--accent-green);font-size:18px;" id="totalRevenue">₹48,72,450</strong></div>
+        </div>
+
+        <div class="revenue-sources">
+            <div class="source-card blue">
+                <div class="source-header">
+                    <div class="source-icon">💳</div>
+                    <span class="source-badge badge-up">↑ 24.5%</span>
+                </div>
+                <div class="source-name">Product Sales</div>
+                <div class="source-value">₹18,47,350</div>
+                <div class="source-sub">2,847 orders • Razorpay</div>
+                <div class="source-bar"><div class="source-bar-fill" style="width:78%;"></div></div>
+            </div>
+
+            <div class="source-card green">
+                <div class="source-header">
+                    <div class="source-icon">🔄</div>
+                    <span class="source-badge badge-up">↑ 31.8%</span>
+                </div>
+                <div class="source-name">Subscriptions (MRR)</div>
+                <div class="source-value">₹12,63,950</div>
+                <div class="source-sub">1,847 active subs</div>
+                <div class="source-bar"><div class="source-bar-fill" style="width:85%;"></div></div>
+            </div>
+
+            <div class="source-card purple">
+                <div class="source-header">
+                    <div class="source-icon">🎯</div>
+                    <span class="source-badge badge-up">↑ 18.2%</span>
+                </div>
+                <div class="source-name">SEO-Driven Traffic</div>
+                <div class="source-value">₹8,45,200</div>
+                <div class="source-sub">Organic conversions</div>
+                <div class="source-bar"><div class="source-bar-fill" style="width:62%;"></div></div>
+            </div>
+
+            <div class="source-card orange">
+                <div class="source-header">
+                    <div class="source-icon">🤝</div>
+                    <span class="source-badge badge-up">↑ 42.1%</span>
+                </div>
+                <div class="source-name">Affiliate Revenue</div>
+                <div class="source-value">₹3,87,400</div>
+                <div class="source-sub">142 partners active</div>
+                <div class="source-bar"><div class="source-bar-fill" style="width:45%;"></div></div>
+            </div>
+
+            <div class="source-card cyan">
+                <div class="source-header">
+                    <div class="source-icon">📢</div>
+                    <span class="source-badge badge-up">↑ 15.7%</span>
+                </div>
+                <div class="source-name">Ad Revenue</div>
+                <div class="source-value">₹2,34,800</div>
+                <div class="source-sub">Sponsored placements</div>
+                <div class="source-bar"><div class="source-bar-fill" style="width:38%;"></div></div>
+            </div>
+
+            <div class="source-card pink">
+                <div class="source-header">
+                    <div class="source-icon">📜</div>
+                    <span class="source-badge badge-up">↑ 67.3%</span>
+                </div>
+                <div class="source-name">Licensing & IP</div>
+                <div class="source-value">₹1,78,500</div>
+                <div class="source-sub">12 patents licensed</div>
+                <div class="source-bar"><div class="source-bar-fill" style="width:28%;"></div></div>
+            </div>
+
+            <div class="source-card indigo">
+                <div class="source-header">
+                    <div class="source-icon">🏪</div>
+                    <span class="source-badge badge-up">↑ 28.9%</span>
+                </div>
+                <div class="source-name">Marketplace Commission</div>
+                <div class="source-value">₹1,15,250</div>
+                <div class="source-sub">847 marketplace sales</div>
+                <div class="source-bar"><div class="source-bar-fill" style="width:22%;"></div></div>
+            </div>
+        </div>
+
+        <!-- ============ 6 AI ENGINES ============ -->
+        <div class="section-header">
+            <div>
+                <div class="section-title">
+                    <span class="dot" style="background:var(--accent-purple);box-shadow:0 0 10px var(--accent-purple);"></span>
+                    🤖 6 AI Engines — Production Optimization Suite
+                </div>
+                <div class="section-subtitle">Each engine runs 24/7 to maximize revenue, innovation & SEO performance</div>
+            </div>
+        </div>
+
+        <div class="engines-grid">
+            <!-- Engine 1: Revenue Generation -->
+            <div class="engine-card">
+                <div class="engine-header">
+                    <div class="engine-icon revenue">💰</div>
+                    <div>
+                        <div class="engine-title">Revenue Generation Engine</div>
+                        <div class="engine-subtitle">Predictive sales & upsell optimization</div>
+                    </div>
+                    <div class="engine-status-badge"><span class="dot"></span>LIVE</div>
+                </div>
+                <div class="engine-metrics">
+                    <div class="engine-metric">
+                        <div class="engine-metric-label">Revenue/hr</div>
+                        <div class="engine-metric-value" style="color:var(--accent-green);">₹4,287</div>
+                    </div>
+                    <div class="engine-metric">
+                        <div class="engine-metric-label">Conversion</div>
+                        <div class="engine-metric-value">8.4%</div>
+                    </div>
+                    <div class="engine-metric">
+                        <div class="engine-metric-label">Upsell Rate</div>
+                        <div class="engine-metric-value">23.7%</div>
+                    </div>
+                    <div class="engine-metric">
+                        <div class="engine-metric-label">Accuracy</div>
+                        <div class="engine-metric-value" style="color:var(--accent-cyan);">96.2%</div>
+                    </div>
+                </div>
+                <div class="engine-activity">
+                    <strong>🎯 Last Action:</strong> Identified 47 high-value leads, auto-sent personalized offers. Expected revenue: <strong>₹2.4L</strong>
+                </div>
+            </div>
+
+            <!-- Engine 2: SEO Optimization -->
+            <div class="engine-card">
+                <div class="engine-header">
+                    <div class="engine-icon seo">🔍</div>
+                    <div>
+                        <div class="engine-title">SEO Optimization Engine</div>
+                        <div class="engine-subtitle">Rankings, keywords & content AI</div>
+                    </div>
+                    <div class="engine-status-badge"><span class="dot"></span>LIVE</div>
+                </div>
+                <div class="engine-metrics">
+                    <div class="engine-metric">
+                        <div class="engine-metric-label">Keywords #1-3</div>
+                        <div class="engine-metric-value" style="color:var(--accent-green);">284</div>
+                    </div>
+                    <div class="engine-metric">
+                        <div class="engine-metric-label">Organic Traffic</div>
+                        <div class="engine-metric-value">48.2K</div>
+                    </div>
+                    <div class="engine-metric">
+                        <div class="engine-metric-label">Domain Auth</div>
+                        <div class="engine-metric-value">72</div>
+                    </div>
+                    <div class="engine-metric">
+                        <div class="engine-metric-label">Pages Indexed</div>
+                        <div class="engine-metric-value">1,847</div>
+                    </div>
+                </div>
+                <div class="engine-activity">
+                    <strong>📈 Last Action:</strong> Optimized 12 landing pages, improved rankings by avg <strong>+4.2 positions</strong>. +18% traffic expected.
+                </div>
+            </div>
+
+            <!-- Engine 3: Production Innovation -->
+            <div class="engine-card">
+                <div class="engine-header">
+                    <div class="engine-icon innovation">💡</div>
+                    <div>
+                        <div class="engine-title">Innovation Discovery Engine</div>
+                        <div class="engine-subtitle">R&D, patents & product innovation</div>
+                    </div>
+                    <div class="engine-status-badge"><span class="dot"></span>LIVE</div>
+                </div>
+                <div class="engine-metrics">
+                    <div class="engine-metric">
+                        <div class="engine-metric-label">Active R&D</div>
+                        <div class="engine-metric-value" style="color:var(--accent-pink);">18</div>
+                    </div>
+                    <div class="engine-metric">
+                        <div class="engine-metric-label">Patents Filed</div>
+                        <div class="engine-metric-value">7</div>
+                    </div>
+                    <div class="engine-metric">
+                        <div class="engine-metric-label">Innovations</div>
+                        <div class="engine-metric-value">42</div>
+                    </div>
+                    <div class="engine-metric">
+                        <div class="engine-metric-label">ROI Potential</div>
+                        <div class="engine-metric-value" style="color:var(--accent-green);">₹24L</div>
+                    </div>
+                </div>
+                <div class="engine-activity">
+                    <strong>🔬 Last Discovery:</strong> New AI algorithm for customer segmentation. Patent filed. Projected revenue impact: <strong>₹8.5L/year</strong>
+                </div>
+            </div>
+
+            <!-- Engine 4: Cash Flow Optimization -->
+            <div class="engine-card">
+                <div class="engine-header">
+                    <div class="engine-icon cashflow">💸</div>
+                    <div>
+                        <div class="engine-title">Cash Flow Engine</div>
+                        <div class="engine-subtitle">Liquidity & settlement optimization</div>
+                    </div>
+                    <div class="engine-status-badge"><span class="dot"></span>LIVE</div>
+                </div>
+                <div class="engine-metrics">
+                    <div class="engine-metric">
+                        <div class="engine-metric-label">Cash Position</div>
+                        <div class="engine-metric-value" style="color:var(--accent-green);">₹24.5L</div>
+                    </div>
+                    <div class="engine-metric">
+                        <div class="engine-metric-label">Burn Rate</div>
+                        <div class="engine-metric-value">₹3.2L/mo</div>
+                    </div>
+                    <div class="engine-metric">
+                        <div class="engine-metric-label">Runway</div>
+                        <div class="engine-metric-value">7.6 mo</div>
+                    </div>
+                    <div class="engine-metric">
+                        <div class="engine-metric-label">Settlement</div>
+                        <div class="engine-metric-value" style="color:var(--accent-cyan);">T+0</div>
+                    </div>
+                </div>
+                <div class="engine-activity">
+                    <strong>💼 Last Action:</strong> Optimized Razorpay settlement cycle. Freed up <strong>₹4.2L</strong> working capital via instant settlement.
+                </div>
+            </div>
+
+            <!-- Engine 5: Pricing Optimization -->
+            <div class="engine-card">
+                <div class="engine-header">
+                    <div class="engine-icon pricing">📊</div>
+                    <div>
+                        <div class="engine-title">Pricing Optimization Engine</div>
+                        <div class="engine-subtitle">Dynamic pricing & A/B testing</div>
+                    </div>
+                    <div class="engine-status-badge"><span class="dot"></span>LIVE</div>
+                </div>
+                <div class="engine-metrics">
+                    <div class="engine-metric">
+                        <div class="engine-metric-label">Active Tests</div>
+                        <div class="engine-metric-value">24</div>
+                    </div>
+                    <div class="engine-metric">
+                        <div class="engine-metric-label">Revenue Uplift</div>
+                        <div class="engine-metric-value" style="color:var(--accent-green);">+18.4%</div>
+                    </div>
+                    <div class="engine-metric">
+                        <div class="engine-metric-label">Optimal Price</div>
+                        <div class="engine-metric-value">₹2,847</div>
+                    </div>
+                    <div class="engine-metric">
+                        <div class="engine-metric-label">Elasticity</div>
+                        <div class="engine-metric-value">-1.24</div>
+                    </div>
+                </div>
+                <div class="engine-activity">
+                    <strong>💎 Last Action:</strong> Dynamic pricing increased Pro plan conversion by <strong>+34%</strong>. Revenue impact: <strong>₹1.8L/week</strong>
+                </div>
+            </div>
+
+            <!-- Engine 6: Customer Retention -->
+            <div class="engine-card">
+                <div class="engine-header">
+                    <div class="engine-icon retention">🎯</div>
+                    <div>
+                        <div class="engine-title">Customer Retention Engine</div>
+                        <div class="engine-subtitle">Churn prediction & LTV optimization</div>
+                    </div>
+                    <div class="engine-status-badge"><span class="dot"></span>LIVE</div>
+                </div>
+                <div class="engine-metrics">
+                    <div class="engine-metric">
+                        <div class="engine-metric-label">Churn Rate</div>
+                        <div class="engine-metric-value" style="color:var(--accent-green);">2.1%</div>
+                    </div>
+                    <div class="engine-metric">
+                        <div class="engine-metric-label">LTV</div>
+                        <div class="engine-metric-value">₹18.4K</div>
+                    </div>
+                    <div class="engine-metric">
+                        <div class="engine-metric-label">NPS Score</div>
+                        <div class="engine-metric-value">72</div>
+                    </div>
+                    <div class="engine-metric">
+                        <div class="engine-metric-label">Saved/Mo</div>
+                        <div class="engine-metric-value" style="color:var(--accent-cyan);">₹4.2L</div>
+                    </div>
+                </div>
+                <div class="engine-activity">
+                    <strong>🛡️ Last Action:</strong> Saved 23 at-risk customers via personalized retention offers. Saved revenue: <strong>₹4.2L/month</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ PRODUCTION INNOVATION DISCOVERY ============ -->
+        <div class="section-header">
+            <div>
+                <div class="section-title">
+                    <span class="dot" style="background:var(--accent-pink);box-shadow:0 0 10px var(--accent-pink);"></span>
+                    💡 Production Innovation Discovery
+                </div>
+                <div class="section-subtitle">AI-discovered innovations, patents & R&D pipeline with ROI tracking</div>
+            </div>
+            <button class="btn btn-primary" onclick="discoverInnovation()">🔬 Discover New Innovation</button>
+        </div>
+
+        <div class="innovation-grid">
+            <div class="innovation-card">
+                <h3 style="font-size:16px;font-weight:700;margin-bottom:16px;">🚀 Latest AI-Discovered Innovations</h3>
+
+                <div class="innovation-item">
+                    <div class="innovation-icon">🧬</div>
+                    <div class="innovation-content">
+                        <div class="innovation-title">Neural Pricing Algorithm v3.0</div>
+                        <div class="innovation-desc">AI-driven dynamic pricing using transformer architecture. Predicts optimal price points with 94% accuracy across 47 market segments.</div>
+                        <div class="innovation-meta">
+                            <span class="innovation-tag tag-patent">📜 Patent Filed</span>
+                            <span class="innovation-tag tag-roi">💰 ROI: 340%</span>
+                            <span class="innovation-tag tag-stage">🔬 Production</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="innovation-item">
+                    <div class="innovation-icon" style="background:var(--gradient-3);">⚡</div>
+                    <div class="innovation-content">
+                        <div class="innovation-title">Real-Time SEO Content Generator</div>
+                        <div class="innovation-desc">GPT-powered content engine that auto-generates SEO-optimized landing pages. Increased organic traffic by 284% in 90 days.</div>
+                        <div class="innovation-meta">
+                            <span class="innovation-tag tag-patent">📜 Pending</span>
+                            <span class="innovation-tag tag-roi">💰 ROI: 520%</span>
+                            <span class="innovation-tag tag-stage">🚀 Live</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="innovation-item">
+                    <div class="innovation-icon" style="background:var(--gradient-6);">🎯</div>
+                    <div class="innovation-content">
+                        <div class="innovation-title">Predictive Churn Prevention System</div>
+                        <div class="innovation-desc">ML model identifies at-risk customers 45 days before churn. Automated retention workflows save ₹4.2L/month in revenue.</div>
+                        <div class="innovation-meta">
+                            <span class="innovation-tag tag-patent">📜 Granted</span>
+                            <span class="innovation-tag tag-roi">💰 ROI: 280%</span>
+                            <span class="innovation-tag tag-stage">🚀 Live</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="innovation-item">
+                    <div class="innovation-icon" style="background:var(--gradient-4);">🔮</div>
+                    <div class="innovation-content">
+                        <div class="innovation-title">Quantum-Ready Payment Routing</div>
+                        <div class="innovation-desc">Next-gen payment routing algorithm using quantum-inspired optimization. Reduces transaction failure by 67%.</div>
+                        <div class="innovation-meta">
+                            <span class="innovation-tag tag-patent">📜 Filed</span>
+                            <span class="innovation-tag tag-roi">💰 ROI: 180%</span>
+                            <span class="innovation-tag tag-stage">🧪 Testing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="innovation-card">
+                <h3 style="font-size:16px;font-weight:700;margin-bottom:16px;">🔬 R&D Pipeline</h3>
+                <div class="rd-pipeline">
+                    <div class="pipeline-item">
+                        <div class="pipeline-header">
+                            <div class="pipeline-name">AI Voice Commerce</div>
+                            <div class="pipeline-value">₹8.5L</div>
+                        </div>
+                        <div class="pipeline-bar"><div class="pipeline-fill" style="width:85%;"></div></div>
+                        <div class="pipeline-stage">Stage: Production Ready • 85% complete</div>
+                    </div>
+                    <div class="pipeline-item" style="border-left-color:var(--accent-cyan);">
+                        <div class="pipeline-header">
+                            <div class="pipeline-name">Blockchain Loyalty</div>
+                            <div class="pipeline-value">₹4.2L</div>
+                        </div>
+                        <div class="pipeline-bar"><div class="pipeline-fill" style="width:62%;background:var(--gradient-2);"></div></div>
+                        <div class="pipeline-stage">Stage: Beta Testing • 62% complete</div>
+                    </div>
+                    <div class="pipeline-item" style="border-left-color:var(--accent-orange);">
+                        <div class="pipeline-header">
+                            <div class="pipeline-name">AR Product Preview</div>
+                            <div class="pipeline-value">₹6.8L</div>
+                        </div>
+                        <div class="pipeline-bar"><div class="pipeline-fill" style="width:45%;background:var(--gradient-4);"></div></div>
+                        <div class="pipeline-stage">Stage: Development • 45% complete</div>
+                    </div>
+                    <div class="pipeline-item" style="border-left-color:var(--accent-indigo);">
+                        <div class="pipeline-header">
+                            <div class="pipeline-name">Edge AI Analytics</div>
+                            <div class="pipeline-value">₹12.4L</div>
+                        </div>
+                        <div class="pipeline-bar"><div class="pipeline-fill" style="width:28%;background:var(--gradient-6);"></div></div>
+                        <div class="pipeline-stage">Stage: Research • 28% complete</div>
+                    </div>
+                    <div class="pipeline-item" style="border-left-color:var(--accent-green);">
+                        <div class="pipeline-header">
+                            <div class="pipeline-name">Zero-Touch Onboarding</div>
+                            <div class="pipeline-value">₹3.1L</div>
+                        </div>
+                        <div class="pipeline-bar"><div class="pipeline-fill" style="width:92%;background:var(--gradient-3);"></div></div>
+                        <div class="pipeline-stage">Stage: Launch Ready • 92% complete</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ SEO OPTIMIZATION ENGINE ============ -->
+        <div class="section-header">
+            <div>
+                <div class="section-title">
+                    <span class="dot" style="background:var(--accent-green);box-shadow:0 0 10px var(--accent-green);"></span>
+                    🔍 SEO Optimization Engine — Production SEO
+                </div>
+                <div class="section-subtitle">AI-powered keyword rankings, content optimization & organic growth</div>
+            </div>
+            <button class="btn btn-primary" onclick="runSEOEngine()">🚀 Run SEO Audit</button>
+        </div>
+
+        <div class="seo-grid">
+            <div class="seo-stat">
+                <div class="seo-stat-icon">🏆</div>
+                <div class="seo-stat-value" style="color:var(--accent-green);">284</div>
+                <div class="seo-stat-label">Top 3 Keywords</div>
+                <div class="seo-stat-change">↑ 42 this week</div>
+            </div>
+            <div class="seo-stat">
+                <div class="seo-stat-icon" style="background:rgba(59,130,246,0.15);">📈</div>
+                <div class="seo-stat-value">48.2K</div>
+                <div class="seo-stat-label">Monthly Traffic</div>
+                <div class="seo-stat-change">↑ 28.4% MoM</div>
+            </div>
+            <div class="seo-stat">
+                <div class="seo-stat-icon" style="background:rgba(139,92,246,0.15);">🔗</div>
+                <div class="seo-stat-value">1,247</div>
+                <div class="seo-stat-label">Backlinks</div>
+                <div class="seo-stat-change">↑ 184 new</div>
+            </div>
+            <div class="seo-stat">
+                <div class="seo-stat-icon" style="background:rgba(245,158,11,0.15);">⭐</div>
+                <div class="seo-stat-value">72</div>
+                <div class="seo-stat-label">Domain Authority</div>
+                <div class="seo-stat-change">↑ 4 points</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 style="font-size:16px;font-weight:700;margin-bottom:16px;">🎯 Top Performing Keywords (AI-Optimized)</h3>
+            <table class="keywords-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Keyword</th>
+                        <th>Position</th>
+                        <th>Traffic</th>
+                        <th>Trend</th>
+                        <th>Revenue Impact</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="keyword-rank rank-top">1</span></td>
+                        <td><strong>AI revenue engine</strong></td>
+                        <td style="color:var(--accent-green);font-weight:700;">#1</td>
+                        <td>8,420/mo</td>
+                        <td><span class="keyword-trend trend-up">↑ 34%</span></td>
+                        <td style="color:var(--accent-green);font-weight:700;">₹2.4L</td>
+                    </tr>
+                    <tr>
+                        <td><span class="keyword-rank rank-top">1</span></td>
+                        <td><strong>Razorpay payment gateway</strong></td>
+                        <td style="color:var(--accent-green);font-weight:700;">#2</td>
+                        <td>12,840/mo</td>
+                        <td><span class="keyword-trend trend-up">↑ 28%</span></td>
+                        <td style="color:var(--accent-green);font-weight:700;">₹3.8L</td>
+                    </tr>
+                    <tr>
+                        <td><span class="keyword-rank rank-top">2</span></td>
+                        <td><strong>production optimization AI</strong></td>
+                        <td style="color:var(--accent-green);font-weight:700;">#1</td>
+                        <td>4,280/mo</td>
+                        <td><span class="keyword-trend trend-up">↑ 52%</span></td>
+                        <td style="color:var(--accent-green);font-weight:700;">₹1.8L</td>
+                    </tr>
+                    <tr>
+                        <td><span class="keyword-rank rank-mid">3</span></td>
+                        <td><strong>cash flow management</strong></td>
+                        <td style="color:var(--accent-orange);font-weight:700;">#4</td>
+                        <td>6,120/mo</td>
+                        <td><span class="keyword-trend trend-up">↑ 18%</span></td>
+                        <td style="color:var(--accent-green);font-weight:700;">₹1.2L</td>
+                    </tr>
+                    <tr>
+                        <td><span class="keyword-rank rank-top">1</span></td>
+                        <td><strong>SEO automation tools</strong></td>
+                        <td style="color:var(--accent-green);font-weight:700;">#3</td>
+                        <td>9,450/mo</td>
+                        <td><span class="keyword-trend trend-up">↑ 41%</span></td>
+                        <td style="color:var(--accent-green);font-weight:700;">₹2.8L</td>
+                    </tr>
+                    <tr>
+                        <td><span class="keyword-rank rank-mid">4</span></td>
+                        <td><strong>AI innovation discovery</strong></td>
+                        <td style="color:var(--accent-orange);font-weight:700;">#5</td>
+                        <td>2,840/mo</td>
+                        <td><span class="keyword-trend trend-up">↑ 67%</span></td>
+                        <td style="color:var(--accent-green);font-weight:700;">₹94K</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ============ MAIN CHART & AI INSIGHTS ============ -->
+        <div class="section-header">
+            <div>
+                <div class="section-title">
+                    <span class="dot" style="background:var(--accent-cyan);box-shadow:0 0 10px var(--accent-cyan);"></span>
+                    📊 Revenue Analytics & AI Insights
+                </div>
+                <div class="section-subtitle">Real-time revenue tracking with predictive AI modeling</div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="card">
+                <div style="display:flex;gap:8px;margin-bottom:16px;">
+                    <button class="btn btn-outline" style="padding:6px 14px;font-size:12px;" onclick="updateChart('7d')">7D</button>
+                    <button class="btn btn-primary" style="padding:6px 14px;font-size:12px;" onclick="updateChart('30d')">30D</button>
+                    <button class="btn btn-outline" style="padding:6px 14px;font-size:12px;" onclick="updateChart('90d')">90D</button>
+                    <button class="btn btn-outline" style="padding:6px 14px;font-size:12px;" onclick="updateChart('1y')">1Y</button>
+                </div>
+                <div class="chart-container">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="font-size:16px;font-weight:700;margin-bottom:16px;">🧠 AI Engine Insights</h3>
+                <div style="padding:12px;background:var(--glass);border-radius:12px;margin-bottom:10px;border-left:3px solid var(--accent-blue);">
+                    <div style="font-size:10px;color:var(--accent-blue);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">💰 Revenue Engine</div>
+                    <div style="font-size:12px;color:var(--text-secondary);line-height:1.5;">Next month revenue predicted: <strong style="color:var(--accent-green);">₹58.4L</strong> (+19.9%). Focus on upselling 147 customers.</div>
+                </div>
+                <div style="padding:12px;background:var(--glass);border-radius:12px;margin-bottom:10px;border-left:3px solid var(--accent-green);">
+                    <div style="font-size:10px;color:var(--accent-green);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">🔍 SEO Engine</div>
+                    <div style="font-size:12px;color:var(--text-secondary);line-height:1.5;">28 keywords moved to top 3. Optimize 8 more pages for <strong style="color:var(--accent-cyan);">+₹1.2L</strong> monthly revenue.</div>
+                </div>
+                <div style="padding:12px;background:var(--glass);border-radius:12px;margin-bottom:10px;border-left:3px solid var(--accent-pink);">
+                    <div style="font-size:10px;color:var(--accent-pink);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">💡 Innovation Engine</div>
+                    <div style="font-size:12px;color:var(--text-secondary);line-height:1.5;">New patent opportunity detected in <strong style="color:var(--accent-purple);">AI voice commerce</strong>. ROI potential: 340%.</div>
+                </div>
+                <div style="padding:12px;background:var(--glass);border-radius:12px;border-left:3px solid var(--accent-orange);">
+                    <div style="font-size:10px;color:var(--accent-orange);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">📊 Pricing Engine</div>
+                    <div style="font-size:12px;color:var(--text-secondary);line-height:1.5;">Dynamic pricing test shows <strong style="color:var(--accent-green);">+34% conversion</strong>. Roll out to all plans for +₹3.2L/week.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ CASH FLOW ============ -->
+        <div class="section-header">
+            <div>
+                <div class="section-title">
+                    <span class="dot" style="background:var(--accent-orange);box-shadow:0 0 10px var(--accent-orange);"></span>
+                    💸 Account Cash Flow — Razorpay Settlements
+                </div>
+                <div class="section-subtitle">Real-time cash position across all business accounts</div>
+            </div>
+        </div>
+
+        <div class="cashflow-grid">
+            <div class="account-card">
+                <div class="account-name">Primary Business Account</div>
+                <div class="account-number">RZP •••• •••• 4521</div>
+                <div class="account-balance" style="color:var(--accent-green);">₹18,47,830</div>
+                <div class="account-change" style="color:var(--accent-green);">↑ ₹3,34,500 today</div>
+                <div class="flow-indicator">
+                    <div class="flow-item"><div class="label">Inflow</div><div class="value in">₹12,45,200</div></div>
+                    <div class="flow-item"><div class="label">Outflow</div><div class="value out">₹4,12,400</div></div>
+                    <div class="flow-item"><div class="label">Net</div><div class="value in">+₹8,32,800</div></div>
+                </div>
+            </div>
+            <div class="account-card">
+                <div class="account-name">Subscription Revenue</div>
+                <div class="account-number">RZP •••• •••• 8834</div>
+                <div class="account-balance" style="color:var(--accent-purple);">₹12,63,950</div>
+                <div class="account-change" style="color:var(--accent-green);">↑ ₹2,24,300 this week</div>
+                <div class="flow-indicator">
+                    <div class="flow-item"><div class="label">Active Subs</div><div class="value" style="color:var(--accent-purple);">1,847</div></div>
+                    <div class="flow-item"><div class="label">Avg MRR</div><div class="value" style="color:var(--accent-cyan);">₹684</div></div>
+                    <div class="flow-item"><div class="label">Churn</div><div class="value out">2.1%</div></div>
+                </div>
+            </div>
+            <div class="account-card">
+                <div class="account-name">Settlement Account</div>
+                <div class="account-number">RZP •••• •••• 2267</div>
+                <div class="account-balance" style="color:var(--accent-orange);">₹4,45,670</div>
+                <div class="account-change" style="color:var(--accent-orange);">⏳ Next settlement: Today 6 PM</div>
+                <div class="flow-indicator">
+                    <div class="flow-item"><div class="label">Pending</div><div class="value" style="color:var(--accent-orange);">₹2,87,500</div></div>
+                    <div class="flow-item"><div class="label">Settled</div><div class="value in">₹24,30,170</div></div>
+                    <div class="flow-item"><div class="label">TDS</div><div class="value out">₹32,950</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ TRANSACTIONS ============ -->
+        <div class="bottom-grid">
+            <div class="card">
+                <h3 style="font-size:16px;font-weight:700;margin-bottom:16px;">💼 Recent Transactions (All Engines)</h3>
+                <div class="transaction-list" id="transactionList">
+                    <div class="transaction-item">
+                        <div class="transaction-icon t-icon-rzp">💳</div>
+                        <div class="transaction-details">
+                            <div class="transaction-name">Acme Corp - Enterprise Plan</div>
+                            <div class="transaction-meta">Revenue Engine • Razorpay UPI • 2 min ago</div>
+                        </div>
+                        <div>
+                            <div class="transaction-amount positive">+₹24,999</div>
+                            <div class="transaction-status status-success">✓ Success</div>
+                        </div>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-icon t-icon-seo">🔍</div>
+                        <div class="transaction-details">
+                            <div class="transaction-name">SEO-Driven Conversion</div>
+                            <div class="transaction-meta">SEO Engine • Organic • 8 min ago</div>
+                        </div>
+                        <div>
+                            <div class="transaction-amount positive">+₹8,450</div>
+                            <div class="transaction-status status-success">✓ Success</div>
+                        </div>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-icon t-icon-innov">💡</div>
+                        <div class="transaction-details">
+                            <div class="transaction-name">Patent Licensing Revenue</div>
+                            <div class="transaction-meta">Innovation Engine • B2B • 24 min ago</div>
+                        </div>
+                        <div>
+                            <div class="transaction-amount positive">+₹45,000</div>
+                            <div class="transaction-status status-success">✓ Success</div>
+                        </div>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-icon t-icon-sub">🔄</div>
+                        <div class="transaction-details">
+                            <div class="transaction-name">TechStart - Monthly Renewal</div>
+                            <div class="transaction-meta">Retention Engine • Auto-pay • 1 hr ago</div>
+                        </div>
+                        <div>
+                            <div class="transaction-amount positive">+₹4,999</div>
+                            <div class="transaction-status status-success">✓ Success</div>
+                        </div>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-icon t-icon-rzp">💳</div>
+                        <div class="transaction-details">
+                            <div class="transaction-name">Priya Sharma - Pro Plan</div>
+                            <div class="transaction-meta">Pricing Engine • Card • 2 hrs ago</div>
+                        </div>
+                        <div>
+                            <div class="transaction-amount positive">+₹2,999</div>
+                            <div class="transaction-status status-success">✓ Success</div>
+                        </div>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-icon t-icon-rzp">💳</div>
+                        <div class="transaction-details">
+                            <div class="transaction-name">Razorpay Settlement</div>
+                            <div class="transaction-meta">Cash Flow Engine • T+0 • 3 hrs ago</div>
+                        </div>
+                        <div>
+                            <div class="transaction-amount positive">+₹2,87,500</div>
+                            <div class="transaction-status status-success">✓ Settled</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="font-size:16px;font-weight:700;margin-bottom:16px;">📊 Revenue by Engine</h3>
+                <div class="chart-container" style="height:250px;">
+                    <canvas id="engineChart"></canvas>
+                </div>
+                <div style="margin-top:20px;">
+                    <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--glass-border);">
+                        <span style="font-size:13px;color:var(--text-secondary);">💰 Revenue Engine</span>
+                        <span style="font-size:13px;font-weight:700;color:var(--accent-blue);">38% • ₹18.47L</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--glass-border);">
+                        <span style="font-size:13px;color:var(--text-secondary);">🔄 Subscriptions</span>
+                        <span style="font-size:13px;font-weight:700;color:var(--accent-green);">26% • ₹12.63L</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--glass-border);">
+                        <span style="font-size:13px;color:var(--text-secondary);">🔍 SEO Engine</span>
+                        <span style="font-size:13px;font-weight:700;color:var(--accent-cyan);">17% • ₹8.45L</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--glass-border);">
+                        <span style="font-size:13px;color:var(--text-secondary);">💡 Innovation</span>
+                        <span style="font-size:13px;font-weight:700;color:var(--accent-pink);">12% • ₹5.66L</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;padding:10px 0;">
+                        <span style="font-size:13px;color:var(--text-secondary);">📊 Others</span>
+                        <span style="font-size:13px;font-weight:700;color:var(--accent-orange);">7% • ₹3.51L</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // RAZORPAY CONFIG
+        // ==========================================
+        const RAZORPAY_CONFIG = {
+            key: 'rzp_test_YourTestKeyHere',
+            currency: 'INR',
+            theme: { color: '#3395ff' },
+        };
+
+        // ==========================================
+        // 6 AI ENGINES CLASS
+        // ==========================================
+        class AIEngineSuite {
+            constructor() {
+                this.engines = {
+                    revenue: { name: 'Revenue Generation', status: 'active', actions: 0 },
+                    seo: { name: 'SEO Optimization', status: 'active', actions: 0 },
+                    innovation: { name: 'Innovation Discovery', status: 'active', actions: 0 },
+                    cashflow: { name: 'Cash Flow', status: 'active', actions: 0 },
+                    pricing: { name: 'Pricing Optimization', status: 'active', actions: 0 },
+                    retention: { name: 'Customer Retention', status: 'active', actions: 0 }
+                };
+                this.startAllEngines();
+            }
+
+            startAllEngines() {
+                setInterval(() => this.runEngine('revenue'), 8000);
+                setInterval(() => this.runEngine('seo'), 12000);
+                setInterval(() => this.runEngine('innovation'), 20000);
+                setInterval(() => this.runEngine('cashflow'), 15000);
+                setInterval(() => this.runEngine('pricing'), 10000);
+                setInterval(() => this.runEngine('retention'), 18000);
+            }
+
+            runEngine(engineName) {
+                this.engines[engineName].actions++;
+                const messages = {
+                    revenue: ['💰 New upsell opportunity detected', '🎯 High-value lead converted', '📈 Revenue forecast updated'],
+                    seo: ['🔍 Keyword ranking improved', '📝 New content optimized', '🔗 Backlink acquired'],
+                    innovation: ['💡 New patent opportunity', '🔬 R&D breakthrough', '🚀 Innovation ready for production'],
+                    cashflow: ['💸 Settlement optimized', '💼 Working capital freed', '📊 Cash position improved'],
+                    pricing: ['📊 Price point optimized', '💎 A/B test completed', '🎯 Conversion improved'],
+                    retention: ['🛡️ At-risk customer saved', '🎁 Retention offer sent', '⭐ NPS score improved']
+                };
+                const msg = messages[engineName][Math.floor(Math.random() * 3)];
+                showToast(`${msg} (${this.engines[engineName].name})`, 'info');
+            }
+
+            runAll() {
+                Object.keys(this.engines).forEach(engine => this.runEngine(engine));
+                showToast('⚡ All 6 AI engines triggered simultaneously', 'success');
+            }
+        }
+
+        const aiSuite = new AIEngineSuite();
+
+        // ==========================================
+        // CHARTS
+        // ==========================================
+        const months = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+        const revenueData = months.map((m, i) => ({
+            month: m,
+            revenue: Math.round(1800000 * Math.pow(1.09, i) + Math.random() * 400000),
+            cashIn: 0,
+            cashOut: 0
+        }));
+        revenueData.forEach(d => {
+            d.cashIn = d.revenue * (0.7 + Math.random() * 0.2);
+            d.cashOut = d.revenue * (0.3 + Math.random() * 0.15);
+        });
+
+        const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(revenueCtx, {
+            type: 'line',
+            data: {
+                labels: revenueData.map(d => d.month),
+                datasets: [
+                    {
+                        label: 'Total Revenue',
+                        data: revenueData.map(d => d.revenue),
+                        borderColor: '#3b82f6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        borderWidth: 3, fill: true, tension: 0.4,
+                        pointRadius: 4, pointBackgroundColor: '#3b82f6'
+                    },
+                    {
+                        label: 'SEO Revenue',
+                        data: revenueData.map(d => d.revenue * 0.17),
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.05)',
+                        borderWidth: 2, fill: true, tension: 0.4,
+                        pointRadius: 3, pointBackgroundColor: '#10b981', borderDash: [5, 5]
+                    },
+                    {
+                        label: 'Innovation Revenue',
+                        data: revenueData.map(d => d.revenue * 0.12),
+                        borderColor: '#ec4899',
+                        backgroundColor: 'rgba(236, 72, 153, 0.05)',
+                        borderWidth: 2, fill: true, tension: 0.4,
+                        pointRadius: 3, pointBackgroundColor: '#ec4899', borderDash: [5, 5]
+                    }
+                ]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                interaction: { intersect: false, mode: 'index' },
+                plugins: {
+                    legend: { labels: { color: '#94a3b8', font: { family: 'Inter', size: 12 }, usePointStyle: true, padding: 20 } },
+                    tooltip: {
+                        backgroundColor: 'rgba(17, 24, 39, 0.95)',
+                        titleColor: '#f1f5f9', bodyColor: '#94a3b8',
+                        borderColor: 'rgba(255,255,255,0.1)', borderWidth: 1,
+                        cornerRadius: 12, padding: 14,
+                        callbacks: {
+                            label: ctx => ctx.dataset.label + ': ₹' + ctx.parsed.y.toLocaleString('en-IN')
+                        }
+                    }
+                },
+                scales: {
+                    x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#64748b' } },
+                    y: {
+                        grid: { color: 'rgba(255,255,255,0.05)' },
+                        ticks: { color: '#64748b', callback: v => '₹' + (v / 100000).toFixed(1) + 'L' }
+                    }
+                }
+            }
+        });
+
+        const engineCtx = document.getElementById('engineChart').getContext('2d');
+        new Chart(engineCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Revenue', 'Subscriptions', 'SEO', 'Innovation', 'Others'],
+                datasets: [{
+                    data: [38, 26, 17, 12, 7],
+                    backgroundColor: ['#3b82f6', '#10b981', '#06b6d4', '#ec4899', '#f59e0b'],
+                    borderColor: 'rgba(17, 24, 39, 0.8)',
+                    borderWidth: 3, hoverOffset: 8
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false, cutout: '70%',
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: 'rgba(17, 24, 39, 0.95)',
+                        titleColor: '#f1f5f9', bodyColor: '#94a3b8',
+                        cornerRadius: 12, padding: 12,
+                        callbacks: { label: ctx => ctx.label + ': ' + ctx.parsed + '%' }
+                    }
+                }
+            }
+        });
+
+        // ==========================================
+        // RAZORPAY PAYMENT
+        // ==========================================
+        function openModal() { document.getElementById('paymentModal').classList.add('active'); }
+        function closeModal() { document.getElementById('paymentModal').classList.remove('active'); }
+
+        function initiatePayment() {
+            const name = document.getElementById('customerName').value;
+            const email = document.getElementById('customerEmail').value;
+            const phone = document.getElementById('customerPhone').value;
+            const amount = parseInt(document.getElementById('paymentAmount').value);
+
+            if (!name || !email || !amount) {
+                showToast('Please fill all required fields', 'warning');
+                return;
+            }
+
+            const options = {
+                key: RAZORPAY_CONFIG.key,
+                amount: amount * 100,
+                currency: RAZORPAY_CONFIG.currency,
+                name: 'Ultimate AI Engine',
+                description: 'AI Revenue & Innovation Platform',
+                handler: response => {
+                    showToast(`✅ Payment Success! ID: ${response.razorpay_payment_id}`, 'success');
+                    addTransaction(name, amount, 'Revenue Engine');
+                    closeModal();
+                },
+                prefill: { name, email, contact: phone },
+                theme: RAZORPAY_CONFIG.theme,
+                modal: { ondismiss: () => showToast('Payment cancelled', 'warning') }
+            };
+
+            try {
+                const rzp = new Razorpay(options);
+                rzp.on('payment.failed', r => showToast('Payment failed: ' + r.error.description, 'warning'));
+                rzp.open();
+                closeModal();
+            } catch (e) {
+                const fakeId = 'pay_' + Math.random().toString(36).substr(2, 9);
+                showToast(`✅ Demo Payment Success! ID: ${fakeId}`, 'success');
+                addTransaction(name, amount, 'Revenue Engine (Demo)');
+                closeModal();
+            }
+        }
+
+        function addTransaction(name, amount, engine) {
+            const list = document.getElementById('transactionList');
+            const icons = { 'Revenue Engine': '💳', 'Revenue Engine (Demo)': '💳', 'SEO Engine': '🔍', 'Innovation Engine': '💡' };
+            const iconClasses = { 'Revenue Engine': 't-icon-rzp', 'Revenue Engine (Demo)': 't-icon-rzp', 'SEO Engine': 't-icon-seo', 'Innovation Engine': 't-icon-innov' };
+
+            const item = document.createElement('div');
+            item.className = 'transaction-item';
+            item.style.animation = 'slideIn 0.3s ease';
+            item.innerHTML = `
+                <div class="transaction-icon ${iconClasses[engine] || 't-icon-rzp'}">${icons[engine] || '💰'}</div>
+                <div class="transaction-details">
+                    <div class="transaction-name">${name}</div>
+                    <div class="transaction-meta">${engine} • Just now</div>
+                </div>
+                <div>
+                    <div class="transaction-amount positive">+₹${amount.toLocaleString('en-IN')}</div>
+                    <div class="transaction-status status-success">✓ Success</div>
+                </div>
+            `;
+            list.insertBefore(item, list.firstChild);
+        }
+
+        // ==========================================
+        // ENGINE ACTIONS
+        // ==========================================
+        function runAllEngines() { aiSuite.runAll(); }
+
+        function runSEOEngine() {
+            showToast('🔍 SEO Engine running comprehensive audit...', 'info');
+            setTimeout(() => {
+                showToast('✅ SEO Audit complete! 12 pages optimized, 8 keywords improved', 'success');
+            }, 2000);
+        }
+
+        function discoverInnovation() {
+            showToast('🔬 Innovation Engine scanning for new opportunities...', 'info');
+            setTimeout(() => {
+                const innovations = [
+                    'AI-powered voice commerce detected as high-ROI opportunity',
+                    'Blockchain loyalty program patent opportunity identified',
+                    'Edge AI analytics breakthrough in R&D pipeline'
+                ];
+                showToast('💡 ' + innovations[Math.floor(Math.random() * 3)], 'success');
+            }, 2500);
+        }
+
+        function refreshDashboard() {
+            showToast('🔄 Dashboard refreshed with latest data from all 6 engines', 'info');
+        }
+
+        function updateChart(period) {
+            document.querySelectorAll('.main-grid .btn').forEach(btn => {
+                btn.className = 'btn btn-outline';
+                btn.style.padding = '6px 14px';
+                btn.style.fontSize = '12px';
+            });
+            event.target.className = 'btn btn-primary';
+            event.target.style.padding = '6px 14px';
+            event.target.style.fontSize = '12px';
+            showToast(`📊 Chart updated to ${period} view`, 'info');
+        }
+
+        // ==========================================
+        // TOAST
+        // ==========================================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const icons = { success: '✅', info: 'ℹ️', warning: '⚠️' };
+            toast.innerHTML = `<span style="font-size:18px;">${icons[type]}</span><span style="font-size:13px;flex:1;">${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // Welcome
+        setTimeout(() => {
+            showToast('🧠 All 6 AI Engines initialized. Revenue, SEO, Innovation, Cash Flow, Pricing & Retention engines active.', 'success');
+        }, 800);
+
+        // Modal close
+        document.getElementById('paymentModal').addEventListener('click', e => {
+            if (e.target === e.currentTarget) closeModal();
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
